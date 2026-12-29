@@ -54,12 +54,12 @@ def run(model: str, method: str, question: str) -> dict:
     replies, cost = [], 0.0
     while True:
         body = ask(model, messages, [SUBMIT] if method == "tool" else None)
-        message, usage = body["choices"][0]["message"], body["usage"]
+        message, usage = body["choices"][0]["message"], body.get("usage") or {}
         text, calls = message.get("content") or "", message.get("tool_calls") or []
         cost += usage.get("cost") or 0
         replies.append({
             "text": text, "calls": calls, "finish": body["choices"][0]["finish_reason"], "provider": body.get("provider"),
-            "tokens_out": usage["completion_tokens"],
+            "tokens_out": usage.get("completion_tokens") or 0,
             "tokens_reasoning": (usage.get("completion_tokens_details") or {}).get("reasoning_tokens") or 0,
         })
         problems = [objection(call) for call in calls]
