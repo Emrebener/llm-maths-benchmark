@@ -17,9 +17,9 @@ def graded(path: str):
         run = json.loads(line)
         if "error" in run:
             continue
-        ways = {run["method"]: run["replies"][0]}
+        ways = {run["method"]: run["replies"][-1]}
         if run["method"] == "tool":
-            ways["enforced"] = run["replies"][-1]
+            ways = {"tool": run["replies"][0], "enforced": run["replies"][-1]}
         for way, reply in ways.items():
             strict, forgiving = outcome(run["method"], reply)
             yield run | {"method": way, "reply": reply, "value": strict, "right": same(strict, run["answer"]),
