@@ -33,7 +33,8 @@ uv run --env-file .env run.py --models llama
 uv run report.py results/scratch.jsonl
 ```
 
-That is 400 runs for about 4 cents. `uv run pytest` checks the benchmark itself, without a key.
+That is 400 runs for about 4 cents. `run.py` stops starting new runs once it has spent $0.50, unless you set another
+`--budget`. `uv run pytest` checks the benchmark itself, without a key.
 
 To print the tables for the stored results:
 
@@ -53,3 +54,7 @@ uv run report.py results/full.jsonl mistakes    # what went wrong
 | `results/full.jsonl` | every reply behind the numbers |
 | `results/pilot.jsonl` | the first try, with 20 questions |
 | `results/question-check.jsonl` | two stronger models on all 100 questions, to find unclear ones |
+
+## License
+
+[MIT](LICENSE)
